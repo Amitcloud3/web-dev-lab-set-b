@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+</head>
+<body>
+  <h2>Calculator</h2>
+
+  <input type="number" id="num1" placeholder="First number">
+  <input type="number" id="num2" placeholder="Second number">
+
+  <div style="margin-top: 12px;">
+    <button type="button" id="btnAdd">Add</button>
+    <button type="button" id="btnSub">Subtract</button>
+    <button type="button" id="btnMul">Multiply</button>
+    <button type="button" id="btnDiv">Divide</button>
+  </div>
+
+  <p id="output">Result: -</p>
+
+  <script>
+    const num1Input = document.getElementById("num1");
+    const num2Input = document.getElementById("num2");
+    const outputEl = document.getElementById("output");
+
+    function readInputs() {
+      const a = parseFloat(num1Input.value);
+      const b = parseFloat(num2Input.value);
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        return null;
+      }
+      return { a, b };
+    }
+
+    function addNums(a, b) {
+      return a + b;
+    }
+
+    function subNums(a, b) {
+      return a - b;
+    }
+
+    function mulNums(a, b) {
+      return a * b;
+    }
+
+    function divNums(a, b) {
+      if (b === 0) {
+        return "Cannot divide by zero";
+      }
+      return a / b;
+    }
+
+    function showResult(value) {
+      outputEl.textContent = "Result: " + value;
+    }
+
+    document.getElementById("btnAdd").addEventListener("click", () => {
+      const vals = readInputs();
+      if (!vals) return showResult("Enter both numbers");
+      showResult(addNums(vals.a, vals.b));
+    });
+
+    document.getElementById("btnSub").addEventListener("click", () => {
+      const vals = readInputs();
+      if (!vals) return showResult("Enter both numbers");
+      showResult(subNums(vals.a, vals.b));
+    });
+
+    document.getElementById("btnMul").addEventListener("click", () => {
+      const vals = readInputs();
+      if (!vals) return showResult("Enter both numbers");
+      showResult(mulNums(vals.a, vals.b));
+    });
+
+    document.getElementById("btnDiv").addEventListener("click", () => {
+      const vals = readInputs();
+      if (!vals) return showResult("Enter both numbers");
+      showResult(divNums(vals.a, vals.b));
+    });
+  </script>
+</body>
+</html>

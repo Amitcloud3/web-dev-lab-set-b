@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tech Fest Registration</title>
+</head>
+<body>
+  <h1>Campus Code &amp; Build 2026</h1>
+  <p>One-day student event at Rungta International Skills University with coding rounds, debugging, and mini demos.</p>
+
+  <form action="#" method="post">
+    <p>
+      <label for="fullName">Participant Name</label><br>
+      <input type="text" id="fullName" name="fullName" required>
+    </p>
+
+    <p>
+      <label for="emailId">Email</label><br>
+      <input type="email" id="emailId" name="emailId" required>
+    </p>
+
+    <p>
+      <label for="phoneNo">Phone Number</label><br>
+      <input type="tel" id="phoneNo" name="phoneNo" pattern="[0-9]{10}" placeholder="10-digit number" required>
+    </p>
+
+    <p>
+      <label for="dob">Date of Birth</label><br>
+      <input type="date" id="dob" name="dob" required>
+    </p>
+
+    <p>
+      <label for="track">Event Category</label><br>
+      <select id="track" name="track" required>
+        <option value="">-- Select --</option>
+        <option value="coding">Coding Contest</option>
+        <option value="ui">UI Sprint</option>
+        <option value="quiz">Tech Quiz</option>
+      </select>
+    </p>
+
+    <p>
+      Participation Mode:<br>
+      <label><input type="radio" name="mode" value="solo" required> Solo</label>
+      <label><input type="radio" name="mode" value="team"> Team</label>
+    </p>
+
+    <p>
+      <label>
+        <input type="checkbox" name="terms" required>
+        I accept the event rules and terms
+      </label>
+    </p>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+</body>
+</html>
